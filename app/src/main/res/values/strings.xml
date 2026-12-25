@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">TPMS Center</string>
+    <string name="app_copyright" translatable="false">© 2026 topwuther. All rights reserved.</string>
+    <string name="settings">Settings</string>
+    <string name="back_to_dashboard">Back to dashboard</string>
+    <string name="save">Save</string>
+    <string name="save_changes_title">Save changes?</string>
+    <string name="save_changes_message">Your unsaved changes will be lost if you go back. Save them now?</string>
+    <string name="cancel">Cancel</string>
+    <string name="discard">Discard</string>
+    <string name="warning_detected">Warning detected</string>
+    <string name="appearance">Theme and appearance</string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="accent_color">Accent color</string>
+    <string name="accent_color_selected">Selected accent color</string>
+    <string name="sensor_binding">Sensor binding</string>
+    <string name="units">Units</string>
+    <string name="pressure_unit">Pressure unit</string>
+    <string name="temperature_unit">Temperature unit</string>
+    <string name="alert_thresholds">Alert thresholds</string>
+    <string name="high_pressure_limit">High pressure threshold</string>
+    <string name="low_pressure_limit">Low pressure threshold</string>
+    <string name="high_temperature_limit">High temperature threshold</string>
+    <string name="tire_front_left">Front left</string>
+    <string name="tire_front_right">Front right</string>
+    <string name="tire_rear_left">Rear left</string>
+    <string name="tire_rear_right">Rear right</string>
+    <string name="status_normal">Normal</string>
+    <string name="status_leak">Air leak</string>
+    <string name="status_inflate">Inflating</string>
+    <string name="status_first_time">First reading</string>
+    <string name="status_power_on">Power on</string>
+    <string name="status_periodic">Periodic update</string>
+    <string name="signal_lost">Signal lost</string>
+    <string name="permission_overlay_title">Allow display over other apps</string>
+    <string name="permission_overlay_message">Allow the app to display low tire pressure alerts on the home screen or over other apps.</string>
+    <string name="permission_notifications_title">Allow notifications</string>
+    <string name="permission_notifications_message">Allow notifications to start tire pressure monitoring.</string>
+    <string name="permission_bluetooth_title">Allow sensor scanning</string>
+    <string name="permission_bluetooth_message">Grant the requested permissions to scan for tire pressure sensors and receive readings.</string>
+    <string name="enable_bluetooth">Turn on Bluetooth</string>
+    <string name="bluetooth_unsupported">Bluetooth unavailable</string>
+    <string name="permission_no_bluetooth_message">This device does not support Bluetooth, so it cannot receive tire pressure readings.</string>
+    <string name="exit_app">Exit app</string>
+    <string name="enable">Turn on</string>
+    <string name="grant_permission">Grant access</string>
+    <string name="not_now">Not now</string>
+    <string name="alarm_low_battery_title">Low sensor battery</string>
+    <string name="alarm_low_battery_message">The sensor battery is low. Check or replace the battery.</string>
+    <string name="alarm_low_battery_tire_message">The sensor battery is low (%1$s). Check or replace the battery.</string>
+    <string name="alarm_signal_lost_message">No signal from the sensor. Check the sensor and Bluetooth connection.</string>
+    <string name="alarm_signal_lost_tire_message">No signal from the sensor (%1$s). Check the sensor and Bluetooth connection.</string>
+    <string name="ok">OK</string>
+    <string name="tpms_widget_name">Tire Pressure</string>
+    <string name="bluetooth_disabled">Bluetooth off</string>
+    <string name="widget_service_stopped">Monitoring off</string>
+    <string name="widget_no_data">Cannot receive tire pressure readings</string>
+    <string name="widget_enable_bluetooth">Turn on Bluetooth to receive tire pressure readings.</string>
+    <string name="widget_open_app">Open the app to receive tire pressure readings.</string>
+    <string name="service_notification_title">Tire pressure monitoring</string>
+    <string name="service_notification_running">Monitoring tire pressure</string>
+    <string name="service_channel_name">Tire pressure monitoring service</string>
+    <string name="service_channel_description">Receives readings from tire pressure sensors in the background.</string>
+    <string name="app_footer">Free software. Please do not resell. Group chat: Xingyuan Group\n%1$s</string>
+</resources>

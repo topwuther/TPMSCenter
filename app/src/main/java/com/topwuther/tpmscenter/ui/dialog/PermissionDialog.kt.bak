@@ -1,0 +1,213 @@
+package com.topwuther.tpmscenter.ui.dialog
+
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PriorityHigh
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.topwuther.tpmscenter.models.PermissionDialogType
+import com.topwuther.tpmscenter.ui.theme.TPMSCenterTheme
+
+/**
+ * Stateless permission prompt. The caller chooses the type and controls visibility and actions.
+ * This component does not check permissions, launch settings, or start a service.
+ * For NO_BLUETOOTH, the caller must handle exiting the app in onConfirm.
+ */
+@Composable
+fun PermissionDialog(
+    dialogType: PermissionDialogType,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            dismissOnBackPress = dialogType != PermissionDialogType.NO_BLUETOOTH,
+            dismissOnClickOutside = dialogType != PermissionDialogType.NO_BLUETOOTH,
+        ),
+    ) {
+        AlarmPermissionContent(
+            dialogType = dialogType,
+            onConfirm = onConfirm,
+            onDismiss = onDismiss,
+            modifier = modifier,
+        )
+    }
+}
+
+/**
+ * The content of the permission prompt. Extracted to allow previewing without the Dialog wrapper,
+ * which can cause render issues in Android Studio Previews.
+ */
+@Composable
+fun AlarmPermissionContent(
+    dialogType: PermissionDialogType,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val title = when (dialogType) {
+        PermissionDialogType.OVERLAY -> "开启悬浮窗权限"
+        PermissionDialogType.NOTIFICATIONS -> "开启通知权限"
+        PermissionDialogType.BLUETOOTH -> "开启蓝牙权限"
+        PermissionDialogType.BLUETOOTH_DISABLED -> "开启蓝牙"
+        PermissionDialogType.NO_BLUETOOTH -> "设备不支持蓝牙"
+    }
+    val message = when (dialogType) {
+        PermissionDialogType.OVERLAY -> "允许悬浮窗权限，即可在桌面或其他应用上显示低胎压报警。"
+        PermissionDialogType.NOTIFICATIONS -> "允许通知权限，以启动胎压服务。"
+        PermissionDialogType.BLUETOOTH -> "允许蓝牙权限，以扫描胎压传感器并接收胎压数据。"
+        PermissionDialogType.BLUETOOTH_DISABLED -> "蓝牙尚未开启，请开启蓝牙，以扫描胎压传感器并接收胎压数据。"
+        PermissionDialogType.NO_BLUETOOTH -> "当前设备不支持蓝牙，无法扫描胎压传感器并接收胎压数据，请退出程序。"
+    }
+    Surface(
+        modifier = modifier.padding(24.dp).widthIn(max = 440.dp).fillMaxWidth(),
+        shape = RoundedCornerShape(28.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        tonalElevation = 6.dp,
+    ) {
+        Column(
+            modifier = Modifier.verticalScroll(rememberScrollState()).padding(28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Surface(
+                modifier = Modifier.size(72.dp),
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = Icons.Default.PriorityHigh,
+                        contentDescription = null,
+                        modifier = Modifier.size(40.dp),
+                    )
+                }
+            }
+            Text(
+                text = title,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                if (dialogType != PermissionDialogType.NO_BLUETOOTH) {
+                    OutlinedButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                    ) {
+                        Text("暂不开启", textAlign = TextAlign.Center)
+                    }
+                }
+                Button(
+                    onClick = onConfirm,
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                ) {
+                    Text(
+                        text = when (dialogType) {
+                            PermissionDialogType.NO_BLUETOOTH -> "退出程序"
+                            PermissionDialogType.BLUETOOTH_DISABLED -> "去开启"
+                            else -> "去授权"
+                        },
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Preview(name = "悬浮窗权限 · 日间", group = "权限弹窗", widthDp = 800, heightDp = 480,
+    uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "悬浮窗权限 · 竖屏日间", group = "权限弹窗 · 竖屏", widthDp = 360, heightDp = 800,
+    uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Composable
+private fun OverlayPermissionPromptPreview() {
+    PermissionPromptPreview(PermissionDialogType.OVERLAY)
+}
+
+@Preview(name = "通知权限 · 日间", group = "权限弹窗", widthDp = 800, heightDp = 480,
+    uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "通知权限 · 竖屏日间", group = "权限弹窗 · 竖屏", widthDp = 360, heightDp = 800,
+    uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Composable
+private fun NotificationPermissionPromptPreview() {
+    PermissionPromptPreview(PermissionDialogType.NOTIFICATIONS)
+}
+
+@Preview(name = "蓝牙权限 · 日间", group = "权限弹窗", widthDp = 800, heightDp = 480,
+    uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "蓝牙权限 · 竖屏日间", group = "权限弹窗 · 竖屏", widthDp = 360, heightDp = 800,
+    uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Composable
+private fun BluetoothPermissionPromptPreview() {
+    PermissionPromptPreview(PermissionDialogType.BLUETOOTH)
+}
+
+@Composable
+@Preview(name = "开启蓝牙 · 日间", group = "权限弹窗", widthDp = 800, heightDp = 480,
+    uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "开启蓝牙 · 竖屏日间", group = "权限弹窗 · 竖屏", widthDp = 360, heightDp = 800,
+    uiMode = Configuration.UI_MODE_NIGHT_NO)
+private fun BluetoothDisabledPromptPreview() {
+    PermissionPromptPreview(PermissionDialogType.BLUETOOTH_DISABLED)
+}
+
+@Composable
+@Preview(name = "不支持蓝牙 · 日间", group = "权限弹窗", widthDp = 800, heightDp = 480,
+    uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "不支持蓝牙 · 竖屏日间", group = "权限弹窗 · 竖屏", widthDp = 360, heightDp = 800,
+    uiMode = Configuration.UI_MODE_NIGHT_NO)
+private fun NoBluetoothPromptPreview() {
+    PermissionPromptPreview(PermissionDialogType.NO_BLUETOOTH)
+}
+
+@Composable
+private fun PermissionPromptPreview(dialogType: PermissionDialogType) {
+    TPMSCenterTheme {
+        Surface(modifier = Modifier.fillMaxSize()) {
+            Box(contentAlignment = Alignment.Center) {
+                AlarmPermissionContent(dialogType = dialogType, onConfirm = {}, onDismiss = {})
+            }
+        }
+    }
+}
