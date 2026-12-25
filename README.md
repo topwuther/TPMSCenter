@@ -31,6 +31,12 @@ Open the project in Android Studio with Android SDK Platform 37.1 installed. The
 
 On Windows, run `gradlew.bat :app:assembleDebug`. The APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
 
+## Support the project
+
+Scan the QR code below to support TPMS Center. You can use the payment note to specify the project and feature you’d like to support, for example, “TPMS Center – home screen widget”.
+
+<img src="docs/wechat-sponsor.jpg" alt="TPMS Center sponsorship QR code" width="300">
+
 ## License
 
 TPMS Center is licensed under the [GNU General Public License, version 3](LICENSE).

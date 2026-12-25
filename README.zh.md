@@ -31,6 +31,12 @@ TPMS Center 是一款支持 Android 手机和车机的胎压监测应用，通�
 
 Windows 下请运行 `gradlew.bat :app:assembleDebug`。APK 生成在 `app/build/outputs/apk/debug/app-debug.apk`。
 
+## 赞助项目
+
+扫描下方二维码即可赞助 TPMS Center。付款时可以在备注中注明希望这笔款项用于哪个项目的哪项功能，例如「TPMS Center 的桌面小组件」。
+
+<img src="docs/wechat-sponsor.jpg" alt="TPMS Center 赞助二维码" width="300">
+
 ## 许可证
 
 TPMS Center 采用 [GNU 通用公共许可证第 3 版（GPL v3）](LICENSE)。
